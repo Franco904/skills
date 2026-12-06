@@ -14,11 +14,8 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 | `/fst:to-issues`          | Deriva o épico em issues GitHub por fatias verticais (_tracer bullets_)                                                                                 | HITL          |
 | `/fst:wayfinder`          | Gera um mapa de issues GitHub para um trabalho maior que 1 sessão (para tarefas de 1 sessão, use grill-me)                                              | HITL / AFK    |
 | `/fst:tdd`                | Implementa uma issue com TDD (Red-green-refactor), com grilling inicial para aprovação do plano                                                         | HITL / AFK    |
-| `/fst:pr`                 | Gera um corpo de PR seguindo o template do projeto, com plano de QA ponta-a-ponta para o diff informado ou calculado                                    | AFK           |
 | `/fst:review-code`        | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto                                                    | AFK           |
-| `/fst:handoff`            | Compacta a conversa em documento de handoff para outro agente continuar (evita alucinações)                                                             | AFK           |
-| `/fst:teach`              | Ensina o usuário sobre um tópico dentro do projeto, ao longo de múltiplas sessões e lições persistentes                                                 | HITL          |
-| `/fst:writing-for-agents` | Escreve skills, `AGENTS.md` e outros docs consumidos por agentes                                                                                        | AFK           |
+| `/fst:pr`                 | Gera um corpo de PR seguindo o template do projeto, com plano de QA ponta-a-ponta para o diff informado ou calculado                                    | AFK           |
 
 ### Legenda de classificação
 
@@ -27,6 +24,16 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 - **HITL / AFK**: um híbrido — parte da skill roda autonomamente (ex: um tracer bullet, um ciclo RED/GREEN) enquanto outra parte exige um checkpoint humano explícito (ex: edge cases, o plano de teste).
 
 > **Todas essas skills são iniciadas pelo usuário.** Descrições como "use quando o usuário quiser..." descrevem *quando um humano deve invocar a skill* (ex: via `/tdd`, `/grill-me`) — nenhuma delas deve disparar autonomamente no meio de uma conversa sem ser explicitamente solicitada. Dito isso, o LLM pode sugerir proativamente uma dessas skills, e você pode continuar a sessão invocando-a.
+
+## Outras skills
+
+Fora do workflow abaixo.
+
+| Comando                   | Para quê                                                                                                | Classificação |
+|---------------------------|---------------------------------------------------------------------------------------------------------|---------------|
+| `/fst:handoff`            | Compacta a conversa em documento de handoff para outro agente continuar (evita alucinações)             | AFK           |
+| `/fst:teach`              | Ensina o usuário sobre um tópico dentro do projeto, ao longo de múltiplas sessões e lições persistentes | HITL          |
+| `/fst:writing-for-agents` | Escreve skills, `AGENTS.md` e outros docs consumidos por agentes                                        | AFK           |
 
 ## Workflow interdisciplinar
 
