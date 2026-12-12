@@ -17,6 +17,7 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 | `/fst:review-code` | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto; aceita o escopo `prod` ou `test`              | AFK           |
 | `/fst:verify`      | Fecha uma implementação: revisão por dois subagentes em paralelo (produção e testes), triagem com refatoração e teste de mutação manual                 | AFK           |
 | `/fst:guidelines`  | Lê as diretrizes por slug: a base do plugin mais o complemento do projeto consumidor (que prevalece)                                                      | AFK           |
+| `/fst:retro`       | Retrospectiva de sessões (por id, ou a anterior): resume o log e propõe checks, diretrizes e ajustes de AGENTS.md; a mudança na base vai por issue       | HITL          |
 | `/fst:pr`          | Gera um corpo de PR seguindo o template do projeto, com plano de QA ponta-a-ponta para o diff informado ou calculado                                    | AFK           |
 
 ### Legenda de classificação
