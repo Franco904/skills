@@ -6,16 +6,18 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 
 ## Skills
 
-| Comando                   | Para quê                                                                                                                                                | Classificação |
-|---------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `/fst:grill-me`           | Confronta plano de discovery/delivery com o domínio até fechar um consenso; atualiza glossário com terminologia do domínio e ADRs com decisões técnicas | HITL          |
-| `/fst:prototype`          | Gera um Protótipo de código descartável para responder a uma pergunta de design (de lógica complexa em código ou de UI)                                 | HITL          |
-| `/fst:to-epic`            | Sintetiza o contexto da conversa em um épico, sem entrevistar o usuário                                                                                 | AFK           |
-| `/fst:to-issues`          | Deriva o épico em issues GitHub por fatias verticais (_tracer bullets_)                                                                                 | HITL          |
-| `/fst:wayfinder`          | Gera um mapa de issues GitHub para um trabalho maior que 1 sessão (para tarefas de 1 sessão, use grill-me)                                              | HITL / AFK    |
-| `/fst:tdd`                | Implementa uma issue com TDD (Red-green-refactor), com grilling inicial para aprovação do plano                                                         | HITL / AFK    |
-| `/fst:review-code`        | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto                                                    | AFK           |
-| `/fst:pr`                 | Gera um corpo de PR seguindo o template do projeto, com plano de QA ponta-a-ponta para o diff informado ou calculado                                    | AFK           |
+| Comando            | Para quê                                                                                                                                                | Classificação |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| `/fst:grill-me`    | Confronta plano de discovery/delivery com o domínio até fechar um consenso; atualiza glossário com terminologia do domínio e ADRs com decisões técnicas | HITL          |
+| `/fst:prototype`   | Gera um Protótipo de código descartável para responder a uma pergunta de design (de lógica complexa em código ou de UI)                                 | HITL          |
+| `/fst:to-epic`     | Sintetiza o contexto da conversa em um épico, sem entrevistar o usuário                                                                                 | AFK           |
+| `/fst:to-issues`   | Deriva o épico em issues GitHub por fatias verticais (_tracer bullets_)                                                                                 | HITL          |
+| `/fst:wayfinder`   | Gera um mapa de issues GitHub para um trabalho maior que 1 sessão (para tarefas de 1 sessão, use grill-me)                                              | HITL / AFK    |
+| `/fst:tdd`         | Implementa uma issue com TDD (Red-green-refactor), com grilling inicial para aprovação do plano                                                         | HITL / AFK    |
+| `/fst:review-code` | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto; aceita o escopo `producao` ou `testes`            | AFK           |
+| `/fst:verify`      | Fecha uma implementação: revisão por dois subagentes em paralelo (produção e testes), triagem com refatoração e teste de mutação manual                 | AFK           |
+| `/fst:guidelines`  | Lê as diretrizes por slug: a base do plugin mais o complemento do projeto consumidor (que prevalece)                                                      | AFK           |
+| `/fst:pr`          | Gera um corpo de PR seguindo o template do projeto, com plano de QA ponta-a-ponta para o diff informado ou calculado                                    | AFK           |
 
 ### Legenda de classificação
 
@@ -23,7 +25,7 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 - **AFK (Away From Keyboard)**: a skill roda de ponta a ponta com o contexto que recebe e produz um artefato finalizado sem esperar pelo usuário.
 - **HITL / AFK**: um híbrido — parte da skill roda autonomamente (ex: um tracer bullet, um ciclo RED/GREEN) enquanto outra parte exige um checkpoint humano explícito (ex: edge cases, o plano de teste).
 
-> **Todas essas skills são iniciadas pelo usuário.** Descrições como "use quando o usuário quiser..." descrevem *quando um humano deve invocar a skill* (ex: via `/tdd`, `/grill-me`) — nenhuma delas deve disparar autonomamente no meio de uma conversa sem ser explicitamente solicitada. Dito isso, o LLM pode sugerir proativamente uma dessas skills, e você pode continuar a sessão invocando-a.
+> **Essas skills são iniciadas pelo usuário, exceto `guidelines`, que o agente também invoca (é referência compartilhada, ver [Slugs de diretrizes](#slugs-de-diretrizes)).** Descrições como "use quando o usuário quiser..." descrevem *quando um humano deve invocar a skill* (ex: via `/tdd`, `/grill-me`) — nenhuma delas deve disparar autonomamente no meio de uma conversa sem ser explicitamente solicitada. Dito isso, o LLM pode sugerir proativamente uma dessas skills, e você pode continuar a sessão invocando-a.
 
 ## Outras skills
 
@@ -48,18 +50,18 @@ flowchart LR
     C --> D["/to-issues"]
     W --> C
     D --> G["/tdd"]
-    G --> I["/review-code"]
-    I --> J["/pr"]
+    G --> V["/verify"]
+    V --> J["/pr"]
     J --> K[Merge]
 
     B -.- P["/prototype"]
     W -.- P
 ```
 
-1. **Discovery**: desafie o framing do problema e os limites do MVP. Quando pesquisa, grilling e prototipagem cabem todos em uma sessão (ou em uma cadeia curta delas), conduza com `grill-me`, recorrendo a `prototype` sempre que uma questão de design precisar de um artefato concreto para reagir — cada sessão retoma a anterior através de um `HANDOFF.md` gerado por `/handoff`. Quando o esforço é grande demais para isso — mais decisões em aberto do que uma sessão ou uma cadeia curta de handoffs comporta — conduza o discovery com `wayfinder` em vez disso: ele mapeia as decisões como um mapa compartilhado de issues (tipadas como `research`, `prototype`, `grilling`, ou `task`) no issue-tracker e os resolve um de cada vez, com segurança entre sessões concorrentes. De qualquer forma, atualize o glossário do projeto com nova terminologia de domínio conforme as decisões se fecham, e depois sintetize o escopo acordado em um épico com `to-epic`.
+1. **Discovery e alinhamento com o agente**: desafie o framing do problema e os limites do MVP. Quando research, grilling e prototyping cabem todos em uma sessão (ou em uma cadeia curta delas), conduza com `grill-me`, recorrendo a `prototype` sempre que uma questão de design precisar de um artefato concreto para reagir — cada sessão retoma a anterior através de um `HANDOFF.md` gerado por `/handoff`. Quando o esforço é grande demais para isso — mais decisões em aberto do que uma sessão ou uma cadeia curta de handoffs comporta — conduza o discovery com `wayfinder` em vez disso: ele mapeia as decisões como um mapa compartilhado de issues no issue-tracker e os resolve um de cada vez, com segurança entre sessões concorrentes. Em todos os casos, atualize o glossário do projeto com nova terminologia de domínio conforme as decisões se fecham, e depois sintetize o escopo acordado em um épico com `to-epic`.
 2. **Decomposição**: quebre o épico em issues independentes, fatiadas verticalmente com `to-issues`.
-3. **Implementação**: construa o comportamento test-first com `tdd`. Ele abre com um grilling de entrega (`grill-me`, modo delivery) que tensiona o plano técnico contra os ADRs e as convenções de nomenclatura, projeta a interface e segue com red-green-refactor + testes de mutação.
-4. **Review e entrega**: obtenha uma passada em nível sênior com `review-code`, depois gere o corpo do PR (descrição, escopo, orientações de revisão e plano de QA) com `pr`.
+3. **Implementação**: construa o comportamento test-first com `tdd`. Ele abre com um grilling de entrega (`grill-me`, modo delivery) que estressa o plano técnico contra os ADRs e as convenções de nomenclatura, projeta a interface e segue com red-green.
+4. **Verificação, refatoração e entrega**: a passada em nível sênior vem do `review-code`, que o `verify` despacha em dois subagentes (produção e testes), e é seguida de refatoração e testes de mutação; fora do TDD, invoque `verify` ao concluir a alteração. Depois gere o PR com `pr`.
 
 Considerações:
 
@@ -105,21 +107,23 @@ As skills assumem que o projeto consumidor tem os seguintes artefatos para harne
 
 - `GLOSSARY.md`: Glossário da linguagem ubíqua do projeto.
 - `docs/adr/`: Architecture Decision Records para decisões difíceis de reverter, surpreendentes sem contexto e não óbvias; nomeadas `NNNN-<slug>.md`. O diretório passa a existir a partir do 1º ADR adicionado.
-- `docs/guidelines/`: Diretrizes de engenharia, nomeadas `NNNN-<slug>.md`. A pasta [`docs/guidelines/`](docs/guidelines/) deste repo traz **exemplos** de diretrizes.
+- `docs/guidelines/`: complemento do projeto às diretrizes da base, com o que é da linguagem ou do projeto, nomeado `NNNN-<slug>.md` (o prefixo é livre) e opcional para o slug que a base já cobre. A diretriz sem base é só do projeto.
 - `.github/pull_request_template.md` (opcional): template usado por `pr`; sem ele, a skill usa o template genérico empacotado no plugin.
 
 ### Slugs de diretrizes
 
-As skills identificam uma diretriz pelo **slug**, nunca pelo número: o prefixo `NNNN` é livre e só ordena. A skill localiza o arquivo por glob (`docs/guidelines/*-<slug>.md`) e ignora em silêncio a diretriz que não existir.
+A diretriz é identificada pelo **slug**, nunca pelo número. A skill `guidelines` lê, para cada slug, a **base** do plugin (`plugins/fst/skills/guidelines/<slug>.md`, agnóstica de linguagem) e depois o **complemento do projeto consumidor** (o arquivo de `docs/guidelines/` cujo nome termina em `<slug>.md`); o projeto consumidor prevalece em caso de conflito, e o slug sem arquivo é ignorado em silêncio. A pasta [`docs/guidelines/`](docs/guidelines/) deste repositório traz exemplos antigos de diretrizes completas.
 
-| Slug               | Usado por            | Observação                                           |
-|--------------------|----------------------|------------------------------------------------------|
-| `*-tests`          | `tdd`, `review-code` | Diretrizes de teste (ex.: `all-tests`, `unit-tests`) |
-| `interface-design` | `tdd`                | Design de interfaces (+ Design It Twice)             |
-| `comments`         | `tdd`                | Comentários                                          |
-| `naming`           | `tdd`                | Nomenclatura                                         |
+| Slug               | Usado por                     | Observação                                               |
+|--------------------|-------------------------------|----------------------------------------------------------|
+| `tests`            | `tdd`, `review-code`          | Toda diretriz `*-tests` (ex.: `all-tests`, `unit-tests`) |
+| `interface-design` | `tdd`                         | Design de interfaces de módulos públicos                 |
+| `error-handling`   | `review-code`                 | Tratamento de erros                                      |
+| `comments`         | `tdd`                         | Comentários                                              |
+| `naming`           | `tdd` (sempre), `review-code` | Nomenclatura                                             |
 
 Regras:
-- Toda diretriz de teste (`*-tests`) declara em `## Escopo` os arquivos a que se aplica; `review-code` só a aplica se o diff tocar esse Escopo.
+- Toda diretriz de teste (`*-tests`) declara em `## Escopo` os arquivos a que se aplica; assim `guidelines` só a aplica se a tarefa tocar esse Escopo.
 - A diretriz `comments` deve ter a seção "Comentário primeiro"; `tdd` a usa para projetar as interfaces públicas.
-- No `review-code`, toda diretriz que **não** termina em `-tests` (inclusive as de slug livre, como arquitetura) é critério de todo review.
+- O `review-code` lê toda diretriz que **não** termina em `-tests` (inclusive as de slug livre, como arquitetura) como critério de todo review.
+- A base não tem bloco de código nem termo de uma linguagem específica; o que é de Kotlin, Dart ou do projeto vai no complemento do projeto consumidor.
