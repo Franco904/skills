@@ -7,9 +7,9 @@ description: Desenvolvimento orientado a testes com o ciclo red-green-refactor. 
 
 Filosofia e anti-padrões: ver [REFERENCE.md](REFERENCE.md).
 
-Diretrizes de testes, lidas uma vez no início do primeiro RED: toda diretriz `*-tests` de `docs/guidelines/` (glob `*-tests.md`) cujo `## Escopo` cubra o teste a escrever. Localize por glob, nunca pelo número; sem nenhuma, siga o padrão do projeto.
+Diretrizes, lidas uma vez no início do primeiro RED: invoque `/fst:guidelines` com os slugs `tests` e `naming`. Na §1.2, com `interface-design` e `comments` (seção "Comentário primeiro").
 
-> **Resumo do processo**: planejamento interativo (§1) → execução AFK (§2–§6). Todo o trabalho roda no contexto principal, que carrega glossário, ADRs e diretrizes e projeta a interface pública com esse contexto inteiro. O único subagente é a revisão independente (§3).
+> **Resumo do processo**: planejamento interativo (§1) → execução AFK (§2–§4). Todo o trabalho roda no contexto principal, que carrega glossário, ADRs e diretrizes e projeta a interface pública com esse contexto inteiro. Os subagentes são só os da revisão (§3, `/fst:verify`).
 
 ## Processo
 
@@ -21,12 +21,12 @@ Diretrizes de testes, lidas uma vez no início do primeiro RED: toda diretriz `*
 
 **1.2 Projeto da interface.** Com o plano do grilling, antes de escrever qualquer código:
 
-- [ ] Projete interfaces (diretriz `interface-design` em `docs/guidelines/`, se existir) visando legibilidade, manutenibilidade e testabilidade — para interfaces não-triviais (novo ponto de injeção, dependência cross-seam, módulo novo), aplique **Design It Twice**
-- [ ] Escreva o comentário de interface (diretriz `comments`, seção "Comentário primeiro", se existir) antes do primeiro teste
+- [ ] Projete interfaces (`/fst:guidelines interface-design`) visando legibilidade, manutenibilidade e testabilidade — para interfaces não-triviais (novo ponto de injeção, dependência cross-seam, módulo novo), aplique **Design It Twice** ([DIT.md](DIT.md))
+- [ ] Escreva o comentário de interface (`/fst:guidelines comments`, seção "Comentário primeiro") antes do primeiro teste
 - [ ] Liste os comportamentos a testar (não etapas de implementação), com nomes na linguagem do `GLOSSARY.md`
-- [ ] Obtenha uma única aprovação do usuário sobre o plano (interface projetada + comportamentos). Perguntas que bloqueiam o plano são respondidas antes dela; as não bloqueantes seguem como pendências (§6)
+- [ ] Obtenha uma única aprovação do usuário sobre o plano (interface projetada + comportamentos). Perguntas que bloqueiam o plano são respondidas antes dela; as não bloqueantes seguem como pendências (§4)
 
-**Aprovado o plano, o fluxo é AFK:** não consulte o usuário até a mensagem final (§6). Decisões em aberto viram pendências naquela mensagem.
+**Aprovado o plano, o fluxo é AFK:** não consulte o usuário até a mensagem final (§4). Decisões em aberto viram pendências naquela mensagem.
 
 ### 2. Tracer Bullet — RED → GREEN
 
@@ -42,60 +42,20 @@ Para cada comportamento da lista, uma fatia vertical por vez:
 
 **Regras de parada:**
 - RED que não falha pela razão certa após 2 tentativas, ou GREEN que não passa após 3: pare esse comportamento, reverta edições parciais até um estado que compila e siga para os comportamentos independentes. Os dependentes dele são pulados.
-- Todo comportamento parado ou pulado entra nas pendências (§6).
+- Todo comportamento parado ou pulado entra nas pendências (§4).
 
-### 3. Revisão independente — subagente
+### 3. Fechamento: `/fst:verify`
 
-Com todos os comportamentos em GREEN, despache **um** subagente que carrega `/review-code` **sem fixed point** (trabalho não commitado). Instrua-o a:
-- revisar o diff completo, produção **e** testes, a partir da raiz do projeto (caminho absoluto, informado no prompt; comandos git com `git -C <raiz>`);
-- apenas ler: nenhuma edição de arquivo;
-- devolver os comentários ao agente principal no formato do `review-code`.
+Com todos os comportamentos em GREEN, invoque `/fst:verify`: revisão por dois subagentes, triagem com
+refatoração e teste de mutação. Os comentários que contradizem a lista de comportamentos aprovada na §1
+não são aplicados e viram pendência.
 
-O contexto novo remove o viés de quem escreveu o código. Mantenha o prompt curto: o subagente descobre diretrizes e glossário por conta própria.
+### 4. Mensagem final
 
-### 4. Refatorar
-
-O agente principal aplica a refatoração, guiado pelos comentários da §3 e por estes candidatos:
-  - **Duplicação** → Extrair função/classe
-  - **Métodos longos** → Dividir em auxiliares privados (manter testes na interface pública)
-  - **Módulos rasos** → Combinar ou aprofundar
-  - **Obsessão por primitivos** → Introduzir objetos de valor
-  - **Nome vago, sinônimo ou ambíguo** → Renomear (diretriz `naming`, se existir)
-  - **Código existente** que o novo código revela como problemático; aplique princípios SOLID onde fizer sentido
-
-**Triagem dos comentários:**
-
-| Etiqueta       | Ação                                                                                                                                                              |
-|----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `[must fix]`   | Aplique                                                                                                                                                           |
-| `[should fix]` | Aplique, se dentro do diff do ciclo; fora do diff vira pendência                                                                                                  |
-| `[nitpick]`    | Aplique se trivial e sem risco (renome, KDoc); o restante vira pendência                                                                                          |
-| `[question]`   | Resolva consultando código, `GLOSSARY.md` e ADRs e trate o resultado como `[should fix]`; sem resposta, não aplique e registre a suposição mantida como pendência |
-
-Comentário que contradiz a lista de comportamentos aprovada na §1 não é aplicado e vira pendência.
-
-Os testes não são alterados nesta etapa. Execute os testes relevantes após cada etapa de refatoração; ao fim, todos passando.
-
-### 5. Teste de mutação manual
-
-Sobre o código **já refatorado**, restrito aos trechos tocados, prove que os testes não são vazios — mutação por mutação, sempre revertendo antes da próxima:
-1. Faça uma mutação plausível no código de produção (inverter condição, trocar `>=`/`>`, remover um branch/chamada, trocar um valor por outro válido).
-2. Rode o teste; ele deve falhar (mutante morto). Se passar (mutante sobrevivente), o teste está fraco — reforce a asserção. No máximo 2 reforços por mutante; se ainda sobreviver, registre nas pendências e siga.
-3. Reverta a mutação e confirme que o teste volta a passar.
-4. Repita para os mutantes plausíveis do trecho (condições de borda, operadores de comparação, negações, valores default).
-
-Considerações:
-- Aplique e reverta cada mutação com a ferramenta de edição de arquivos; mutante que não compila é substituído por outro compilável.
-- O reforço de asserção não volta à revisão da §3. Ver [REFERENCE.md](REFERENCE.md) para exemplos.
-
-### 6. Mensagem final
-
-Resuma o que foi feito e termine com a seção **Pendências para você**, com estes itens (omita os vazios):
-- `[question]` sem resposta, com a suposição mantida
-- comentários da revisão que contradizem a §1
-- `[should fix]` fora do diff e `[nitpick]` não aplicados
-- comportamentos parados ou pulados, com o motivo
-- mutantes sobreviventes após reforços
+Resuma o que foi feito em poucas linhas, com concisão acima de gramática: o que foi entregue, o que
+ficou sem conferir, as decisões que dependem do dev e o que falta. As pendências entram nesses itens:
+comportamentos parados ou pulados, com o motivo, e o que a `/fst:verify` registrou. O detalhe fica no
+commit, no PR ou no handoff.
 
 Não faça commit: peça permissão ao usuário.
 
@@ -109,7 +69,7 @@ Não faça commit: peça permissão ao usuário.
 [ ] Teste sobreviveria a uma refatoração interna
 [ ] Código é mínimo para este teste
 [ ] Nenhuma funcionalidade especulativa adicionada
-[ ] Comentários da revisão triados (§4) e testes verdes após a refatoração
-[ ] Teste mata os mutantes plausíveis do trecho refatorado (§5)
+[ ] Comentários da revisão triados (§3) e testes verdes após a refatoração
+[ ] Teste mata os mutantes plausíveis do trecho refatorado (§3)
 [ ] Diff passa no Teste da exclusão da diretriz `comments` (interface e implementação)
 ```
