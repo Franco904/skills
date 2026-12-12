@@ -13,7 +13,7 @@ principal executa os passos 2 e 3, e só a revisão do passo 1 roda em subagente
 ### 1. Revisão independente: dois subagentes em paralelo
 
 Despache os dois na mesma mensagem, cada um carregando `/fst:review-code` **sem fixed point** (trabalho
-não commitado), um com o escopo `producao` e outro com o escopo `testes`. O contexto novo remove o
+não commitado), um com o escopo `prod` e outro com o escopo `tests`. O contexto novo remove o
 viés de quem escreveu o código. Instrua ambos a:
 
 - revisar só o escopo recebido, a partir da raiz do projeto (caminho absoluto, informado no prompt;
@@ -22,8 +22,8 @@ viés de quem escreveu o código. Instrua ambos a:
 - devolver os comentários no formato do `review-code`.
 
 Mantenha o prompt curto: os subagentes descobrem diretrizes e glossário por conta própria. O diff sem
-arquivo de teste dispensa o subagente `testes` e registra a ausência de teste como pendência; o diff só
-de teste dispensa o `producao`.
+arquivo de teste dispensa o subagente `tests` e registra a ausência de teste como pendência; o diff só
+de teste dispensa o `prod`.
 
 ### 2. Triagem e refatoração
 

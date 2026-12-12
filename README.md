@@ -14,7 +14,7 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 | `/fst:to-issues`   | Deriva o épico em issues GitHub por fatias verticais (_tracer bullets_)                                                                                 | HITL          |
 | `/fst:wayfinder`   | Gera um mapa de issues GitHub para um trabalho maior que 1 sessão (para tarefas de 1 sessão, use grill-me)                                              | HITL / AFK    |
 | `/fst:tdd`         | Implementa uma issue com TDD (Red-green-refactor), com grilling inicial para aprovação do plano                                                         | HITL / AFK    |
-| `/fst:review-code` | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto; aceita o escopo `producao` ou `testes`            | AFK           |
+| `/fst:review-code` | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto; aceita o escopo `prod` ou `tests`            | AFK           |
 | `/fst:verify`      | Fecha uma implementação: revisão por dois subagentes em paralelo (produção e testes), triagem com refatoração e teste de mutação manual                 | AFK           |
 | `/fst:guidelines`  | Lê as diretrizes por slug: a base do plugin mais o complemento do projeto consumidor (que prevalece)                                                      | AFK           |
 | `/fst:pr`          | Gera um corpo de PR seguindo o template do projeto, com plano de QA ponta-a-ponta para o diff informado ou calculado                                    | AFK           |
