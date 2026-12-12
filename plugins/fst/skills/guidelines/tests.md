@@ -54,8 +54,8 @@ que nomeiam.
 
 ### Mock
 
-- O mock deve ficar só na **fronteira do sistema**: serviço externo, armazenamento, sistema de arquivos,
-  tempo e aleatoriedade. Para quem consome, o caso de uso e o repositório também são fronteira.
+- O mock deve ficar só na **fronteira do sistema**: serviço externo, tempo e aleatoriedade. Para quem
+  consome, o caso de uso e o repositório também são fronteira.
 - O colaborador interno da mesma camada, e tudo que o módulo controla por inteiro, deve ser real.
 - O tipo mockado deve ser dependência recebida pelo construtor (ou parâmetro da função testada): o
   mock que exige instrumentar chamada estática ou construtor indica chamada de plataforma fora da
