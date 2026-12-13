@@ -56,10 +56,10 @@ por estes candidatos:
 - Houve `[must fix]` aplicado: a `verify` deve re-revisar uma única vez, com um subagente por escopo
   (`prod`/`test`), só os arquivos tocados pela triagem. Sem 2º ciclo completo: o resultado da
   re-revisão vira triagem direta, sem nova re-revisão.
-- O comentário que aponta divergência entre critério de aceitação e a implementação aceita por acordo
-  não é aplicado: vira pendência, e a mensagem final deve lembrar o dev de atualizar a issue (uma linha).
-- O comentário que contradiz o plano aprovado (a lista de comportamentos da `tdd`, quando houver) não é
-  aplicado e vira pendência.
+- O comentário que contradiz o plano aprovado (a lista de comportamentos da `tdd`, quando houver) ou um
+  critério de aceitação que o dev alterou por acordo nesta sessão não é aplicado e vira pendência; no
+  segundo caso, a mensagem final deve lembrar o dev de atualizar a issue. O revisor não sabe do acordo:
+  ele só levanta a divergência como `[question]`, e a `verify`, que tem a sessão, resolve.
 - O teste só muda para cumprir diretriz de teste, sem alterar o que ele verifica. Rode os testes
   relevantes após cada etapa de refatoração; ao fim, todos passando.
 
@@ -77,9 +77,8 @@ são vazios, mutação por mutação, sempre revertendo antes da próxima. Ver [
 
 O reforço de asserção não volta à revisão. O trecho tocado sem teste vira pendência.
 
-**Teste instrumentado.** A mutação cobre também o teste instrumentado alterado. Sem device ou emulador
-disponível, a `verify` não deve ignorá-lo: deve listar na mensagem final os testes instrumentados
-alterados como "mutação não rodada".
+**Teste instrumentado.** A mutação cobre também o instrumentado; sem device ou emulador, ele entra na
+mensagem final como "mutação não rodada".
 
 ### 4. Mensagem final
 
@@ -87,6 +86,6 @@ Termine com um resumo curto, com concisão acima de gramática: o que foi entreg
 decisões que dependem do dev e o que falta. As pendências entram nesses itens: `[question]` sem resposta
 com a suposição mantida, comentário que contradiz o plano, `[should fix]` fora do diff e `[nitpick]` não
 aplicados, mutante sobrevivente, trecho sem teste, teste instrumentado com "mutação não rodada", commits anteriores
-da branch não revisados e issue a atualizar por divergência de critério de aceitação. O detalhe fica no commit, no PR ou no handoff.
+da branch não revisados e issue a atualizar. O detalhe fica no commit, no PR ou no handoff.
 
 Não faça commit: peça permissão.
