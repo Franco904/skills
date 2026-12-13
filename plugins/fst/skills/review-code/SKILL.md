@@ -90,20 +90,6 @@ Ver [REFERENCE.md](REFERENCE.md) para definições detalhadas de cada etiqueta.
 
 ---
 
-### 3. Classificar por revisão no GitHub
-
-| Ação GitHub         | Quando usar                                                                                                        |
-|---------------------|--------------------------------------------------------------------------------------------------------------------|
-| **Request changes** | Existe ao menos 1 `[must fix]`                                                                                     |
-| **Comment**         | Apenas `[should fix]`/`[nitpick]` sem consenso fechado, **ou** ao menos 1 `[question]` pendente                    |
-| **Approve**         | Todos os `[must fix]` e `[question]` resolvidos; `[should fix]` e `[nitpick]` com consenso fechado com o Tech Lead |
-
-**Fluxo após correção:**
-- `[must fix]` corrigido → revisão e teste devem ser executados novamente.
-- `[question]` resolvido → revisão deve ser executada novamente.
-
----
-
-### 4. Rastrear padrões arquiteturais
+### 3. Rastrear padrões arquiteturais
 
 Todo `[must fix]` ou `[should fix]` baseado em padrão arquitetural **deve referenciar o slug da diretriz** (`interface-design`, `error-handling`).

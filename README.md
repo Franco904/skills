@@ -74,6 +74,18 @@ Considerações:
 - `teach` também fica fora desse ciclo — não é uma etapa do workflow de entrega de software, e sim uma skill autônoma de aprendizado, usada em um workspace de ensino dedicado para adquirir uma habilidade ou conceito técnico qualquer ao longo de múltiplas sessões.
 - `writing-for-agents` fica fora desse ciclo — é a referência consultada sempre que o time escreve ou edita uma skill, ou mexe em `AGENTS.md`, para estender esta própria caixa de ferramentas.
 
+### Ação do revisor humano no GitHub
+
+O `review-code` só comenta: nem o `verify` nem a revisão na nuvem aprovam ou pedem mudanças. A ação final no GitHub é do revisor humano, conforme os comentários:
+
+| Ação GitHub         | Quando usar                                                                                                        |
+|---------------------|--------------------------------------------------------------------------------------------------------------------|
+| **Request changes** | Existe ao menos 1 `[must fix]`                                                                                     |
+| **Comment**         | Apenas `[should fix]`/`[nitpick]` sem consenso fechado, **ou** ao menos 1 `[question]` pendente                    |
+| **Approve**         | Todos os `[must fix]` e `[question]` resolvidos; `[should fix]` e `[nitpick]` com consenso fechado com o Tech Lead |
+
+Fluxo após correção: `[must fix]` corrigido → revisão e teste devem ser executados novamente; `[question]` resolvido → revisão deve ser executada novamente.
+
 ---
 
 ## Instalação (por projeto)
