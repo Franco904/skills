@@ -18,4 +18,3 @@ Este arquivo cobre apenas o que é específico de como um agente de IA deve trab
   - `doc`: documentação markdown/html
 - **Descrição:** extremamente concisa. Priorize concisão em detrimento de gramática.
 - **Atomicidade:** cada commit deve conter uma única mudança logicamente coesa.
-- **Formatador, linter e testes automatizados:** rode `make ci` antes de cada commit.
