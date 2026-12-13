@@ -54,6 +54,8 @@ Ref inválida ou diff vazio (no fallback: ambas as listas vazias) devem falhar a
 
 **Escopo.** Os argumentos literais `prod` e `test` são o escopo; qualquer outro é o fixed point. `prod` revisa só os arquivos de código de produção do diff, `test` só os arquivos de teste, e sem escopo a revisão cobre o diff inteiro.
 
+**Critérios de aceitação.** O prompt pode trazer issue, critérios de aceitação e plano: o revisor deve confrontar o diff com eles e referenciar o critério `#N` nos comentários. Sem eles, o revisor deve abrir a revisão com a linha "Sem critérios de aceitação: conformidade com a issue não conferida". O critério que diverge da implementação aceita por acordo deve virar `[question]` marcado "divergência de CA".
+
 **Diretrizes.** Invoque `/fst:standards` sem slug, para ler como critério toda diretriz que não termina em `-tests`. No escopo `test` (ou sem escopo, se o diff tiver arquivo de teste), invoque também com o slug `tests`: cada diretriz de teste se aplica só se o `## Escopo` dela cobrir os arquivos do diff. A diretriz sem relação com o diff (ex.: tratamento de erros num diff só de layout) simplesmente não gera comentário.
 
 ### 2. Classificar por severidade

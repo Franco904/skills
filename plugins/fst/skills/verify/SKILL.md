@@ -16,10 +16,19 @@ Despache os dois na mesma mensagem, cada um carregando `/fst:review-code` **sem 
 não commitado), um com o escopo `prod` e outro com o escopo `test`. O contexto novo remove o
 viés de quem escreveu o código. Instrua ambos a:
 
+- conferir o diff contra a issue, os critérios de aceitação e o plano, quando existirem (ver abaixo);
 - revisar só o escopo recebido, a partir da raiz do projeto (caminho absoluto, informado no prompt;
   comandos git com `git -C <raiz>`);
 - apenas ler: nenhuma edição de arquivo;
 - devolver os comentários no formato do `review-code`.
+
+**Issue e critérios.** A `verify` deve localizar a issue (citada na branch, nos commits ou no PR, via
+`gh`; ou informada pelo dev) e passar no prompt de ambos o texto da issue, os critérios de aceitação e o
+plano, quando existirem. Sem issue, o prompt deve avisar que não há critérios, e o revisor deve
+sinalizá-lo na revisão.
+
+**Fixed point.** A `verify` só vê o não commitado. Se a branch tem commits anteriores da mesma tarefa,
+a mensagem final deve dizer que eles não foram revisados; o dev pode pedir a revisão da branch toda.
 
 Mantenha o prompt curto: os subagentes descobrem diretrizes e glossário por conta própria. O diff sem
 arquivo de teste dispensa o subagente `test` e registra a ausência de teste como pendência; o diff só
@@ -44,6 +53,11 @@ por estes candidatos:
 | `[nitpick]`    | Aplique se trivial e sem risco (renome, comentário); o restante vira pendência                                                                           |
 | `[question]`   | Resolva consultando código, glossário e ADRs e trate o resultado como `[should fix]`; sem resposta, não aplique e registre a suposição mantida como pendência |
 
+- Houve `[must fix]` aplicado: a `verify` deve re-revisar uma única vez, com um subagente por escopo
+  (`prod`/`test`), só os arquivos tocados pela triagem. Sem 2º ciclo completo: o resultado da
+  re-revisão vira triagem direta, sem nova re-revisão.
+- O comentário que aponta divergência entre critério de aceitação e a implementação aceita por acordo
+  não é aplicado: vira pendência, e a mensagem final deve lembrar o dev de atualizar a issue (uma linha).
 - O comentário que contradiz o plano aprovado (a lista de comportamentos da `tdd`, quando houver) não é
   aplicado e vira pendência.
 - O teste só muda para cumprir diretriz de teste, sem alterar o que ele verifica. Rode os testes
@@ -63,11 +77,16 @@ são vazios, mutação por mutação, sempre revertendo antes da próxima. Ver [
 
 O reforço de asserção não volta à revisão. O trecho tocado sem teste vira pendência.
 
+**Teste instrumentado.** A mutação cobre também o teste instrumentado alterado. Sem device ou emulador
+disponível, a `verify` não deve ignorá-lo: deve listar na mensagem final os testes instrumentados
+alterados como "mutação não rodada".
+
 ### 4. Mensagem final
 
 Termine com um resumo curto, com concisão acima de gramática: o que foi entregue, o que ficou sem conferir, as
 decisões que dependem do dev e o que falta. As pendências entram nesses itens: `[question]` sem resposta
 com a suposição mantida, comentário que contradiz o plano, `[should fix]` fora do diff e `[nitpick]` não
-aplicados, mutante sobrevivente e trecho sem teste. O detalhe fica no commit, no PR ou no handoff.
+aplicados, mutante sobrevivente, trecho sem teste, teste instrumentado com "mutação não rodada", commits anteriores
+da branch não revisados e issue a atualizar por divergência de critério de aceitação. O detalhe fica no commit, no PR ou no handoff.
 
 Não faça commit: peça permissão.

@@ -8,6 +8,10 @@ mutação estraga a implementação de propósito e confirma que o teste percebe
 - Inverter uma condição booleana (`if (!x)` → `if (x)`)
 - Remover uma chamada ou linha (um `add`, um `filter`, uma validação)
 - Trocar um valor por outro plausível (um default, um limite, uma constante)
+- Assertion que nunca falha: texto esperado digitado à mão com caractere parecido (en dash × em dash,
+  aspas tipográficas, espaço não separável) ou assertion negativa (`assertFalse`, `isNot`, "não contém")
+  sem caso positivo. A assertion negativa só vale se o teste prova que pode falhar: o agente deve mutar o código
+  para produzir o valor proibido e ver o teste quebrar.
 
 Aplique e reverta cada mutação com a ferramenta de edição de arquivos; o mutante que não compila é
 substituído por outro compilável.
