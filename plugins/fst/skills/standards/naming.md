@@ -24,7 +24,7 @@ documenta legado e fica fora da regra.
 ## Palavras extras
 
 Toda palavra no nome acrescenta informação, e o detalhe a mais é ruído para os chamadores: `imovel`, não
-`imovelData`; a classe com uma única implementação não ganha o sufixo `Impl`. O termo do glossário já
+`imovelData`; a classe com uma única implementação não ganha sufixo de implementação. O termo do glossário já
 diz o que a entidade é.
 
 ## Nome simples
