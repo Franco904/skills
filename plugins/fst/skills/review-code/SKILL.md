@@ -72,7 +72,9 @@ Todo comentário deve iniciar com uma das etiquetas abaixo, em negrito:
 **Formato de cada comentário:**
 
 ```
-<arquivo>:<linha> (ou <arquivo>:<início>-<fim>)
+path: <arquivo>
+start_line: <primeira linha da faixa; omita se o comentário é de uma linha só>
+line: <última linha>
 [etiqueta] <descrição clara do problema ou dúvida>
 
 ↳ *Por quê:* <explicação do impacto ou risco>
@@ -80,7 +82,7 @@ Todo comentário deve iniciar com uma das etiquetas abaixo, em negrito:
 ↳ *Referência:* <critério de aceitação #N, glossário (`GLOSSARY.md`), diretriz `<slug>` (`docs/standards/` ou a base de `/fst:standards`), ADR (`docs/adr/`) ou documentação relevante> (quando aplicável)
 ```
 
-A primeira linha é a âncora do comentário: o arquivo e a linha (ou a faixa) do diff a que ele se refere. Quem publica o comentário no PR a converte em `path`, `start_line` e `line` e remove a linha do corpo.
+As três primeiras linhas são a âncora do comentário no diff, nos campos de comentário de revisão do GitHub (`path`, `start_line` e `line`); o corpo do comentário começa na etiqueta.
 
 A **correção mecânica** (que troca exatamente as linhas ancoradas, sem decisão de design) vai em um bloco de código de linguagem `suggestion` dentro da `Sugestão`, com o texto novo dessas linhas; o GitHub o exibe como diff aplicável com um clique. A correção que depende de decisão fica em texto, sem bloco.
 
