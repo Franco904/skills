@@ -72,12 +72,17 @@ Todo comentário deve iniciar com uma das etiquetas abaixo, em negrito:
 **Formato de cada comentário:**
 
 ```
+<arquivo>:<linha> (ou <arquivo>:<início>-<fim>)
 [etiqueta] <descrição clara do problema ou dúvida>
 
 ↳ *Por quê:* <explicação do impacto ou risco>
-↳ *Sugestão:* <alternativa concreta ou exemplo de código>
+↳ *Sugestão:* <alternativa concreta ou exemplo de código; correção mecânica vai em bloco `suggestion`>
 ↳ *Referência:* <critério de aceitação #N, glossário (`GLOSSARY.md`), diretriz `<slug>` (`docs/standards/` ou a base de `/fst:standards`), ADR (`docs/adr/`) ou documentação relevante> (quando aplicável)
 ```
+
+A primeira linha é a âncora do comentário: o arquivo e a linha (ou a faixa) do diff a que ele se refere. Quem publica o comentário no PR a converte em `path`, `start_line` e `line` e remove a linha do corpo.
+
+A **correção mecânica** (que troca exatamente as linhas ancoradas, sem decisão de design) vai em um bloco de código de linguagem `suggestion` dentro da `Sugestão`, com o texto novo dessas linhas; o GitHub o exibe como diff aplicável com um clique. A correção que depende de decisão fica em texto, sem bloco.
 
 Ver [REFERENCE.md](REFERENCE.md) para definições detalhadas de cada etiqueta.
 
@@ -100,5 +105,3 @@ Ver [REFERENCE.md](REFERENCE.md) para definições detalhadas de cada etiqueta.
 ### 4. Rastrear padrões arquiteturais
 
 Todo `[must fix]` ou `[should fix]` baseado em padrão arquitetural **deve referenciar o slug da diretriz** (`interface-design`, `error-handling`).
-
-Quando um padrão for apontado pela **primeira vez** (ainda não documentado), registre-o em `docs/standards/` antes ou junto à aprovação do PR e referencie o novo registro no comentário.
