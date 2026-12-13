@@ -127,7 +127,7 @@ As skills assumem que o projeto consumidor tem os seguintes artefatos para harne
 
 ### Slugs de diretrizes
 
-A diretriz é identificada pelo **slug**, nunca pelo número. A skill `standards` lê, para cada slug, a **base** do plugin (`plugins/fst/skills/standards/<slug>.md`, agnóstica de linguagem) e depois o **complemento do projeto consumidor** (o arquivo de `docs/standards/` cujo nome é `<slug>.md`); o projeto consumidor prevalece em caso de conflito, e o slug sem arquivo é ignorado em silêncio. A pasta [`docs/standards/`](docs/standards/) deste repositório traz exemplos antigos de diretrizes completas.
+A diretriz é identificada pelo **slug**, nunca pelo número. A skill `standards` lê, para cada slug, a **base** do plugin (`plugins/fst/skills/standards/<slug>.md`, agnóstica de linguagem) e depois o **complemento do projeto consumidor** (o arquivo de `docs/standards/` cujo nome é `<slug>.md`); o projeto consumidor prevalece em caso de conflito, e o slug sem arquivo é ignorado em silêncio.
 
 | Slug               | Usado por                     | Observação                                               |
 |--------------------|-------------------------------|----------------------------------------------------------|
