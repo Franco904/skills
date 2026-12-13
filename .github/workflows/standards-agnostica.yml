@@ -1,0 +1,17 @@
+name: Base de diretrizes agnóstica
+
+on:
+  pull_request:
+
+jobs:
+  standards-agnostica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Testes do check
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Check da base
+        run: python3 scripts/check_standards_agnostica.py

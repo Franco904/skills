@@ -10,7 +10,7 @@ Requer correção antes do merge. Use quando o código:
 - pode bloquear o trabalho de outros times;
 - pode gerar regressão difícil de detectar;
 - compromete consideravelmente a manutenção adaptativa ou evolutiva futura;
-- viola padrão ou diretriz documentada do projeto (referencie o número da diretriz).
+- viola padrão ou diretriz documentada do projeto (referencie o slug da diretriz).
 
 > Ao orientar um júnior em um `[must fix]`, sempre explique o risco concreto. Evite apenas dizer "está errado" — mostre o que pode acontecer em produção.
 

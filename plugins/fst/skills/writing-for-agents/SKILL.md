@@ -1,9 +1,9 @@
 ---
 name: writing-for-agents
-description: Escrever documentos para agentes. Use ao criar ou editar skills, ou ao modificar o AGENTS.md ou CLAUDE.md.
+description: Escrever documentos para agentes. Use ao criar ou editar skills, ou ao modificar o AGENTS.md.
 ---
 
-Referência para escrever qualquer documento consumido por um agente — uma skill, um `AGENTS.md` / `CLAUDE.md`, um doc alcançado por um ponteiro. A embalagem difere; a escrita, não: as mesmas alavancas (levers) tornam cada um previsível — o agente seguindo o mesmo _processo_ a cada execução, não produzindo o mesmo resultado.
+Referência para escrever qualquer documento consumido por um agente — uma skill, um `AGENTS.md`, um doc alcançado por um ponteiro. A embalagem difere; a escrita, não: as mesmas alavancas (levers) tornam cada um previsível — o agente seguindo o mesmo _processo_ a cada execução, não produzindo o mesmo resultado.
 
 Quando o documento que você está escrevendo é uma skill, leia [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) para frontmatter, a escolha de invocação e skills roteadoras (router skills).
 
