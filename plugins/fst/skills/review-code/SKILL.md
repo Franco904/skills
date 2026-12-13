@@ -10,7 +10,7 @@ Sua responsabilidade é dupla:
 1. **Proteger a qualidade e integridade do sistema** — identificar problemas antes que cheguem à produção.
 2. **Desenvolver o programador** — cada comentário é uma oportunidade de ensino. Explique o *porquê* da correção, não apenas o *o quê*. Prefira orientar com exemplos concretos a apenas apontar o erro.
 
-**Princípios d[0002-interface-design.md](../../../../docs/guidelines/0002-interface-design.md)e comunicação:**
+**Princípios de comunicação:**
 - Seja direto, mas respeitoso. Júniores cometem erros esperados; trate-os como oportunidades de crescimento.
 - Quando reprovar algo, ofereça sempre uma alternativa ou direção clara.
 - Quando aprovar algo bem feito, diga explicitamente — reforço positivo é parte do processo.
@@ -54,7 +54,7 @@ Ref inválida ou diff vazio (no fallback: ambas as listas vazias) devem falhar a
 
 **Escopo.** Os argumentos literais `prod` e `test` são o escopo; qualquer outro é o fixed point. `prod` revisa só os arquivos de código de produção do diff, `test` só os arquivos de teste, e sem escopo a revisão cobre o diff inteiro.
 
-**Diretrizes.** Invoque `/fst:guidelines` sem slug, para ler como critério toda diretriz que não termina em `-tests`. No escopo `test` (ou sem escopo, se o diff tiver arquivo de teste), invoque também com o slug `tests`: cada diretriz de teste se aplica só se o `## Escopo` dela cobrir os arquivos do diff. A diretriz sem relação com o diff (ex.: tratamento de erros num diff só de layout) simplesmente não gera comentário.
+**Diretrizes.** Invoque `/fst:standards` sem slug, para ler como critério toda diretriz que não termina em `-tests`. No escopo `test` (ou sem escopo, se o diff tiver arquivo de teste), invoque também com o slug `tests`: cada diretriz de teste se aplica só se o `## Escopo` dela cobrir os arquivos do diff. A diretriz sem relação com o diff (ex.: tratamento de erros num diff só de layout) simplesmente não gera comentário.
 
 ### 2. Classificar por severidade
 
@@ -74,7 +74,7 @@ Todo comentário deve iniciar com uma das etiquetas abaixo, em negrito:
 
 ↳ *Por quê:* <explicação do impacto ou risco>
 ↳ *Sugestão:* <alternativa concreta ou exemplo de código>
-↳ *Referência:* <critério de aceitação #N, glossário (`GLOSSARY.md`), diretriz `<slug>` (`docs/guidelines/` ou a base de `/fst:guidelines`), ADR (`docs/adr/`) ou documentação relevante> (quando aplicável)
+↳ *Referência:* <critério de aceitação #N, glossário (`GLOSSARY.md`), diretriz `<slug>` (`docs/standards/` ou a base de `/fst:standards`), ADR (`docs/adr/`) ou documentação relevante> (quando aplicável)
 ```
 
 Ver [REFERENCE.md](REFERENCE.md) para definições detalhadas de cada etiqueta.
@@ -99,4 +99,4 @@ Ver [REFERENCE.md](REFERENCE.md) para definições detalhadas de cada etiqueta.
 
 Todo `[must fix]` ou `[should fix]` baseado em padrão arquitetural **deve referenciar o slug da diretriz** (`interface-design`, `error-handling`).
 
-Quando um padrão for apontado pela **primeira vez** (ainda não documentado), registre-o em `docs/guidelines/` antes ou junto à aprovação do PR e referencie o novo registro no comentário.
+Quando um padrão for apontado pela **primeira vez** (ainda não documentado), registre-o em `docs/standards/` antes ou junto à aprovação do PR e referencie o novo registro no comentário.

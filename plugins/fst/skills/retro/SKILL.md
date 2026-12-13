@@ -62,7 +62,7 @@ implementador.
 
 - `AGENTS.md`: entra no contexto de todo agente. Deve ter só **ponteiros de navegação** e o que é
   específico de como o agente trabalha.
-- Diretriz (base do plugin e complemento do projeto): lida pela `/fst:guidelines`, na implementação
+- Diretriz (base do plugin e complemento do projeto): lida pela `/fst:standards`, na implementação
   ou na revisão conforme o slug. O ponteiro de navegação entra quando passa de 1.000 linhas.
 - Docs diversas: referência apontada por outros arquivos. Procure o doc existente antes de criar um.
 - Skills: o doc cuja description entra no contexto, ou o comando invocado pelo dev.

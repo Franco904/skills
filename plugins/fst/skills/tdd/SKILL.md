@@ -7,7 +7,7 @@ description: Desenvolvimento orientado a testes com o ciclo red-green-refactor. 
 
 Filosofia e anti-padrões: ver [REFERENCE.md](REFERENCE.md).
 
-Diretrizes, lidas uma vez no início do primeiro RED: invoque `/fst:guidelines` com os slugs `tests` e `naming`. Na §1.2, com `interface-design` e `comments` (seção "Comentário primeiro").
+Diretrizes, lidas uma vez no início do primeiro RED: invoque `/fst:standards` com os slugs `tests` e `naming`. Na §1.2, com `interface-design` e `comments` (seção "Comentário primeiro").
 
 > **Resumo do processo**: planejamento interativo (§1) → execução AFK (§2–§4). Todo o trabalho roda no contexto principal, que carrega glossário, ADRs e diretrizes e projeta a interface pública com esse contexto inteiro. Os subagentes são só os da revisão (§3, `/fst:verify`).
 
@@ -21,8 +21,8 @@ Diretrizes, lidas uma vez no início do primeiro RED: invoque `/fst:guidelines` 
 
 **1.2 Projeto da interface.** Com o plano do grilling, antes de escrever qualquer código:
 
-- [ ] Projete interfaces (`/fst:guidelines interface-design`) visando legibilidade, manutenibilidade e testabilidade — para interfaces não-triviais (novo ponto de injeção, dependência cross-seam, módulo novo), aplique **Design It Twice** ([DIT.md](DIT.md))
-- [ ] Escreva o comentário de interface (`/fst:guidelines comments`, seção "Comentário primeiro") antes do primeiro teste
+- [ ] Projete interfaces (`/fst:standards interface-design`) visando legibilidade, manutenibilidade e testabilidade — para interfaces não-triviais (novo ponto de injeção, dependência cross-seam, módulo novo), aplique **Design It Twice** ([DIT.md](DIT.md))
+- [ ] Escreva o comentário de interface (`/fst:standards comments`, seção "Comentário primeiro") antes do primeiro teste
 - [ ] Liste os comportamentos a testar (não etapas de implementação), com nomes na linguagem do `GLOSSARY.md`
 - [ ] Obtenha uma única aprovação do usuário sobre o plano (interface projetada + comportamentos). Perguntas que bloqueiam o plano são respondidas antes dela; as não bloqueantes seguem como pendências (§4)
 

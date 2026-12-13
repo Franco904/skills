@@ -16,7 +16,7 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 | `/fst:tdd`         | Implementa uma issue com TDD (Red-green-refactor), com grilling inicial para aprovação do plano                                                         | HITL / AFK    |
 | `/fst:review-code` | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto; aceita o escopo `prod` ou `test`                  | AFK           |
 | `/fst:verify`      | Fecha uma implementação: revisão por dois subagentes em paralelo (produção e testes), triagem com refatoração e teste de mutação manual                 | AFK           |
-| `/fst:guidelines`  | Lê as diretrizes por slug: a base do plugin mais o complemento do projeto consumidor (que prevalece)                                                    | AFK           |
+| `/fst:standards`  | Lê as diretrizes por slug: a base do plugin mais o complemento do projeto consumidor (que prevalece)                                                    | AFK           |
 | `/fst:pr`          | Gera um corpo de PR seguindo o template do projeto, com plano de QA ponta-a-ponta para o diff informado ou calculado                                    | AFK           |
 | `/fst:retro`       | Retrospectiva de sessões (por id, ou a anterior): resume o log e propõe checks, diretrizes e ajustes de AGENTS.md; a mudança na base vai por issue      | HITL          |
 
@@ -26,7 +26,7 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 - **AFK (Away From Keyboard)**: a skill roda de ponta a ponta com o contexto que recebe e produz um artefato finalizado sem esperar pelo usuário.
 - **HITL / AFK**: um híbrido — parte da skill roda autonomamente (ex: um tracer bullet, um ciclo RED/GREEN) enquanto outra parte exige um checkpoint humano explícito (ex: edge cases, o plano de teste).
 
-> **Essas skills são iniciadas pelo usuário, exceto `guidelines`, que o agente também invoca (é referência compartilhada, ver [Slugs de diretrizes](#slugs-de-diretrizes)).** Descrições como "use quando o usuário quiser..." descrevem *quando um humano deve invocar a skill* (ex: via `/tdd`, `/grill-me`) — nenhuma delas deve disparar autonomamente no meio de uma conversa sem ser explicitamente solicitada. Dito isso, o LLM pode sugerir proativamente uma dessas skills, e você pode continuar a sessão invocando-a.
+> **Essas skills são iniciadas pelo usuário, exceto `standards`, que o agente também invoca (é referência compartilhada, ver [Slugs de diretrizes](#slugs-de-diretrizes)).** Descrições como "use quando o usuário quiser..." descrevem *quando um humano deve invocar a skill* (ex: via `/tdd`, `/grill-me`) — nenhuma delas deve disparar autonomamente no meio de uma conversa sem ser explicitamente solicitada. Dito isso, o LLM pode sugerir proativamente uma dessas skills, e você pode continuar a sessão invocando-a.
 
 ## Outras skills
 
@@ -110,12 +110,12 @@ As skills assumem que o projeto consumidor tem os seguintes artefatos para harne
 
 - `GLOSSARY.md`: Glossário da linguagem ubíqua do projeto.
 - `docs/adr/`: Architecture Decision Records para decisões difíceis de reverter, surpreendentes sem contexto e não óbvias; nomeadas `NNNN-<slug>.md`. O diretório passa a existir a partir do 1º ADR adicionado.
-- `docs/guidelines/`: complemento do projeto às diretrizes da base, com o que é da linguagem ou do projeto, nomeado `NNNN-<slug>.md` (o prefixo é livre) e opcional para o slug que a base já cobre. A diretriz sem base é só do projeto.
+- `docs/standards/`: complemento do projeto às diretrizes da base, com o que é da linguagem ou do projeto, nomeado `<slug>.md` e opcional para o slug que a base já cobre. A diretriz sem base é só do projeto.
 - `.github/pull_request_template.md` (opcional): template usado por `pr`; sem ele, a skill usa o template genérico empacotado no plugin.
 
 ### Slugs de diretrizes
 
-A diretriz é identificada pelo **slug**, nunca pelo número. A skill `guidelines` lê, para cada slug, a **base** do plugin (`plugins/fst/skills/guidelines/<slug>.md`, agnóstica de linguagem) e depois o **complemento do projeto consumidor** (o arquivo de `docs/guidelines/` cujo nome termina em `<slug>.md`); o projeto consumidor prevalece em caso de conflito, e o slug sem arquivo é ignorado em silêncio. A pasta [`docs/guidelines/`](docs/guidelines/) deste repositório traz exemplos antigos de diretrizes completas.
+A diretriz é identificada pelo **slug**, nunca pelo número. A skill `standards` lê, para cada slug, a **base** do plugin (`plugins/fst/skills/standards/<slug>.md`, agnóstica de linguagem) e depois o **complemento do projeto consumidor** (o arquivo de `docs/standards/` cujo nome é `<slug>.md`); o projeto consumidor prevalece em caso de conflito, e o slug sem arquivo é ignorado em silêncio. A pasta [`docs/standards/`](docs/standards/) deste repositório traz exemplos antigos de diretrizes completas.
 
 | Slug               | Usado por                     | Observação                                               |
 |--------------------|-------------------------------|----------------------------------------------------------|
@@ -126,7 +126,7 @@ A diretriz é identificada pelo **slug**, nunca pelo número. A skill `guideline
 | `naming`           | `tdd` (sempre), `review-code` | Nomenclatura                                             |
 
 Regras:
-- Toda diretriz de teste (`*-tests`) declara em `## Escopo` os arquivos a que se aplica; assim `guidelines` só a aplica se a tarefa tocar esse Escopo.
+- Toda diretriz de teste (`*-tests`) declara em `## Escopo` os arquivos a que se aplica; assim `standards` só a aplica se a tarefa tocar esse Escopo.
 - A diretriz `comments` deve ter a seção "Comentário primeiro"; `tdd` a usa para projetar as interfaces públicas.
 - O `review-code` lê toda diretriz que **não** termina em `-tests` (inclusive as de slug livre, como arquitetura) como critério de todo review.
 - A base não tem bloco de código nem termo de uma linguagem específica; o que é de Kotlin, Dart ou do projeto vai no complemento do projeto consumidor.
