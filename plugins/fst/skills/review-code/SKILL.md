@@ -62,12 +62,12 @@ Ref inválida ou diff vazio (no fallback: ambas as listas vazias) devem falhar a
 
 Todo comentário deve iniciar com uma das etiquetas abaixo, em negrito:
 
-| Etiqueta       | Significado                                        |
-|----------------|----------------------------------------------------|
-| `[must fix]`   | Problema urgente — bloqueia o merge                |
-| `[should fix]` | Problema não urgente — pode ser corrigido depois   |
-| `[nitpick]`    | Preferência estética ou de consistência — opcional |
-| `[question]`   | Dúvida ou possível problema ainda não confirmado   |
+| Etiqueta       | Significado                                               |
+|----------------|-----------------------------------------------------------|
+| `[must fix]`   | Problema urgente — bloqueia o merge                       |
+| `[should fix]` | Problema não urgente — pode ser corrigido depois          |
+| `[nitpick]`    | Preferência de consistência ou de legibilidade — opcional |
+| `[question]`   | Dúvida ou possível problema ainda não confirmado          |
 
 **Formato de cada comentário:**
 
