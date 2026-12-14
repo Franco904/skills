@@ -10,9 +10,9 @@ Marketplace `skills` com um plugin, `fst`. Os comandos levam o nome do plugin co
 |--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | `/fst:grill-me`    | Confronta plano de discovery/delivery com o domínio até fechar um consenso; atualiza glossário com terminologia do domínio e ADRs com decisões técnicas | HITL          |
 | `/fst:prototype`   | Gera um Protótipo de código descartável para responder a uma pergunta de design (de lógica complexa em código ou de UI)                                 | HITL          |
-| `/fst:to-epic`     | Sintetiza o contexto da conversa em um épico, sem entrevistar o usuário                                                                                 | AFK           |
-| `/fst:to-issues`   | Deriva o épico em issues GitHub por fatias verticais (_tracer bullets_)                                                                                 | HITL          |
-| `/fst:wayfinder`   | Gera um mapa de issues GitHub para um trabalho maior que 1 sessão (para tarefas de 1 sessão, use grill-me)                                              | HITL / AFK    |
+| `/fst:to-epic`     | Sintetiza o contexto da conversa em um épico e o publica no GitHub, sem entrevistar o usuário                                                           | AFK           |
+| `/fst:to-issues`   | Deriva o épico em issues GitHub por fatias verticais (_tracer bullets_), ligadas como filhas dele                                                       | HITL          |
+| `/fst:wayfinder`   | Conduz um épico maior que 1 sessão: resolve as decisões uma a uma e deriva as entregas (para 1 sessão, use grill-me)                                    | HITL / AFK    |
 | `/fst:tdd`         | Implementa uma issue com TDD (Red-green-refactor), com grilling inicial para aprovação do plano                                                         | HITL / AFK    |
 | `/fst:review-code` | Revisa o código do diff como arquiteto sênior, referenciando CAs da issue e as diretrizes do projeto; aceita o escopo `prod` ou `test`                  | AFK           |
 | `/fst:verify`      | Fecha uma implementação: revisão por dois subagentes em paralelo (produção e testes), triagem com refatoração e teste de mutação manual                 | AFK           |
@@ -49,7 +49,8 @@ flowchart LR
     Z -- não --> W["/wayfinder"]
     B --> C["/to-epic"]
     C --> D["/to-issues"]
-    W --> C
+    B -- "atividades de uma história/tarefa" --> D
+    W -- "issues de Delivery" --> G
     D --> G["/tdd"]
     G --> V["/verify"]
     V --> J["/pr"]
@@ -60,8 +61,8 @@ flowchart LR
     W -.- P
 ```
 
-1. **Discovery e alinhamento com o agente**: desafie o framing do problema e os limites do MVP. Quando research, grilling e prototyping cabem todos em uma sessão (ou em uma cadeia curta delas), conduza com `grill-me`, recorrendo a `prototype` sempre que uma questão de design precisar de um artefato concreto para reagir — cada sessão retoma a anterior através de um `HANDOFF.md` gerado por `/handoff`. Quando o esforço é grande demais para isso — mais decisões em aberto do que uma sessão ou uma cadeia curta de handoffs comporta — conduza o discovery com `wayfinder` em vez disso: ele mapeia as decisões como um mapa compartilhado de issues no issue-tracker e os resolve um de cada vez, com segurança entre sessões concorrentes. Em todos os casos, atualize o glossário do projeto com nova terminologia de domínio conforme as decisões se fecham, e depois sintetize o escopo acordado em um épico com `to-epic`.
-2. **Decomposição**: quebre o épico em issues independentes, fatiadas verticalmente com `to-issues`.
+1. **Discovery e alinhamento com o agente**: o objetivo é alcançar um **entendimento compartilhado** com o agente. Participe de forma **proativa**: questione, corrija e traga contexto, em vez de só reagir concordando com tudo o que ele recomenda. Desafie o framing do problema e os limites do MVP. Quando research, grilling e prototyping cabem todos em uma sessão (ou em uma cadeia curta delas), conduza com `grill-me`, recorrendo a `prototype` sempre que uma questão de design precisar de um artefato concreto para reagir — cada sessão retoma a anterior através de um `HANDOFF.md` gerado por `/handoff`. Quando o esforço é grande demais para isso — mais decisões em aberto do que uma sessão ou uma cadeia curta de handoffs comporta — conduza com `wayfinder` em vez disso: ele publica o épico logo no início, resolve as decisões em aberto uma por sessão, como issues de **Discovery**, e deriva as issues de **Delivery** conforme o escopo fica claro. Em todos os casos, atualize o glossário do projeto com nova terminologia de domínio conforme as decisões se fecham. No caminho do `grill-me`, sintetize depois o escopo acordado em um épico com `to-epic`.
+2. **Decomposição**: quebre o épico em issues independentes, fatiadas verticalmente com `to-issues`. No caminho do `wayfinder`, ele mesmo invoca `to-issues` a cada parte decidida. Se uma história ou tarefa já criada for complexa demais, passe-a por `grill-me` e depois direto por `to-issues`, sem `to-epic`, para dividi-la em atividades.
 3. **Implementação**: construa o comportamento test-first com `tdd`. Ele abre com um grilling de entrega (`grill-me`, modo delivery) que estressa o plano técnico contra os ADRs e as convenções de nomenclatura, projeta a interface e segue com red-green.
 4. **Verificação, refatoração e entrega**: a passada em nível sênior vem do `review-code`, que o `verify` despacha em dois subagentes (produção e testes), e é seguida de refatoração e testes de mutação; fora do TDD, invoque `verify` ao concluir a alteração. Depois gere o PR com `pr`.
 5. **Retrospectiva**: numa sessão nova, `retro` resume o log da sessão anterior (ou das indicadas) e propõe checks, diretrizes e ajustes de `AGENTS.md` que evitariam os erros e as devoluções ao dev. A mudança na base do plugin vai por issue, aprovada pelo dev antes de publicar.
@@ -69,7 +70,7 @@ flowchart LR
 Considerações:
 
 - **Continuidade**: sempre que uma sessão precisar terminar antes de a issue estar concluída (pressão de janela de contexto perto do limiar de 40% da capacidade, fim do dia, passando o trabalho para outra pessoa), `handoff` compacta a conversa em um doc dedicado para que a próxima sessão (ou agente) possa retomar exatamente naquele ponto sem precisar reconstruir do zero o contexto.
-- `wayfinder` substitui `grill-me` apenas quando o trabalho ultrapassa uma única sessão (ou uma cadeia curta de `handoff`) — pesquisa, prototipagem e a própria conversa de grilling ainda acontecem, só que resolvidas issue a issue no mapa em vez de turno a turno em uma única thread. Abaixo desse limiar, `grill-me` e `prototype` iteram diretamente entre sessões, cada uma retomando a anterior via um `HANDOFF.md`.
+- `wayfinder` substitui a sequência `grill-me` → `to-epic` → `to-issues` apenas quando o trabalho ultrapassa uma única sessão (ou uma cadeia curta de `handoff`). Os dois caminhos produzem a mesma estrutura no GitHub, um épico com issues filhas, e se encontram no `tdd`. Abaixo desse limiar, `grill-me` e `prototype` iteram diretamente entre sessões, cada uma retomando a anterior via um `HANDOFF.md`.
 - `handoff` não está atrelado a nenhuma etapa específica. Pode ser chamado de onde quer que a sessão termine: no meio de um `grill-me` enquanto o discovery ainda está sendo moldado, entre issues depois de `to-issues`, no meio de um `tdd` entre ciclos red/green, ou em qualquer outro ponto. É uma "válvula de escape" transversal para todo o workflow, não só uma etapa dele.
 - `teach` também fica fora desse ciclo — não é uma etapa do workflow de entrega de software, e sim uma skill autônoma de aprendizado, usada em um workspace de ensino dedicado para adquirir uma habilidade ou conceito técnico qualquer ao longo de múltiplas sessões.
 - `writing-for-agents` fica fora desse ciclo — é a referência consultada sempre que o time escreve ou edita uma skill, ou mexe em `AGENTS.md`, para estender esta própria caixa de ferramentas.
@@ -124,6 +125,10 @@ As skills assumem que o projeto consumidor tem os seguintes artefatos para harne
 - `docs/adr/`: Architecture Decision Records para decisões difíceis de reverter, surpreendentes sem contexto e não óbvias; nomeadas `NNNN-<slug>.md`. O diretório passa a existir a partir do 1º ADR adicionado.
 - `docs/standards/`: complemento do projeto às diretrizes da base, com o que é da linguagem ou do projeto, nomeado `<slug>.md` e opcional para o slug que a base já cobre. A diretriz sem base é só do projeto.
 - `.github/pull_request_template.md` (opcional): template usado por `pr`; sem ele, a skill usa o template genérico empacotado no plugin.
+
+### Issues no GitHub
+
+`to-epic`, `to-issues` e `wayfinder` publicam no GitHub com o `gh` autenticado. A hierarquia (Épico, História, Tarefa, Atividade) usa o campo Type da issue, ou labels de mesmo nome quando o repositório não tem esses tipos. As decisões a tomar levam o label `Discovery`. Detalhes em [GITHUB.md](plugins/fst/skills/to-issues/GITHUB.md).
 
 ### Slugs de diretrizes
 

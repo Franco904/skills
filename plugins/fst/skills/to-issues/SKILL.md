@@ -25,6 +25,8 @@ Use este guia de decisão para determinar o tipo da issue:
 
 Use histórias de usuário para a maioria dos casos.
 
+Quando uma história ou tarefa for complexa demais para uma sessão, divida-a em **atividades**: fatias verticais menores, filhas dela. É opcional. Se a issue de origem já for uma história ou tarefa, derive só atividades.
+
 <vertical-slice-rules>
 - Cada fatia entrega um caminho estreito, mas COMPLETO por todas as camadas relevantes (UI, casos de uso, lógica de negócio, dados)
 - Uma fatia concluída é demonstrável ou verificável por conta própria
@@ -36,7 +38,7 @@ Use histórias de usuário para a maioria dos casos.
 Apresente a decomposição proposta como uma lista numerada. Para cada fatia, mostre:
 
 - **Título**: nome descritivo e curto
-- **Tipo**: História de Usuário / Tarefa
+- **Tipo**: História de Usuário / Tarefa / Atividade (com a história ou tarefa pai)
 - **HITL / AFK**
 - **Bloqueada por**: quais outras issues precisam ser concluídas antes (se houver)
 
@@ -51,9 +53,19 @@ Itere até o usuário aprovar a decomposição.
 
 ### 5. Entrega
 
-Para cada fatia aprovada, crie um novo arquivo .md na raiz do repositório em `issues/`. Use o template de issue abaixo. Organize as issues em ordem de dependência (bloqueadoras primeiro), para que você possa referenciar identificadores reais no campo "Dependências".
+Publique cada fatia aprovada como issue no GitHub, seguindo [GITHUB.md](GITHUB.md) e o template abaixo:
 
-NÃO feche nem modifique a issue pai (épico). Também não inclua a seção "Épico pai", essa ligação será feita manualmente pelo(a) PO no GitHub depois.
+1. Crie as issues com o tipo aprovado, bloqueadoras primeiro.
+2. Preencha o campo nativo **Parent issue** de cada uma: o épico, para história e tarefa; a história ou tarefa, para atividade.
+   Sem épico de origem, as histórias e tarefas ficam sem pai.
+3. Registre cada bloqueio aprovado no campo nativo **Blocked by** da issue bloqueada.
+   O GitHub preenche o **Is blocking** da bloqueadora.
+4. Confira no GitHub que o pai e os bloqueios de cada issue correspondem à decomposição aprovada, e corrija o que divergir.
+5. Informe a lista de issues criadas, com título e link.
+
+Pai e bloqueios ficam só nesses campos, não no corpo da issue.
+
+NÃO feche a issue pai (épico, história ou tarefa) nem altere o corpo dela.
 
 ---
 
@@ -75,9 +87,6 @@ Se se tratar de uma história de usuário, use o formato:
 
 1. - [ ] Quando..., o texto deve ser exibido...
 2. - [ ] Não deve ser possível dispensar a dialog...
-
-#### Bônus
-1. - [ ] Bônus (subseção opcional, mesmo formato de escrita dos CAs)
 
 ### Não Escopo
 Uma descrição das coisas que estão fora do escopo desta issue.
@@ -114,11 +123,5 @@ Uma lista de decisões de teste que foram tomadas. Inclua:
 
 ### Referência
 [Inserir link da referência]
-
-### Dependências
-
-- Referência à issue bloqueadora ou dependências externas (se houver)
-
-Ou "Nenhuma — pode iniciar imediatamente" se não houver bloqueadores.
 
 </issue-template>
