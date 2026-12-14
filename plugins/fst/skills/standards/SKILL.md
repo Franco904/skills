@@ -1,6 +1,6 @@
 ---
 name: standards
-description:
+description: >-
   Diretrizes de engenharia do projeto, base do plugin mais complemento do projeto consumidor. Use antes de escrever, refatorar ou revisar código, passando os slugs das diretrizes que a tarefa toca (ex.: `interface-design`, `error-handling`, `naming`).
 ---
 
