@@ -51,7 +51,8 @@ alto nível é o agregador: uma única ramificação sobre o resultado decide o 
 - **A exceção nasce e morre dentro da mesma camada.** A biblioteca de terceiros lança, e **um único
   tratador de borda** na camada de acesso ao mundo externo captura, registra e converte em retorno de
   erro; nenhuma exceção cruza para a lógica de negócio, a aplicação ou a apresentação.
-- **O protocolo da borda existe uma vez só:** relançar o cancelamento e as falhas fatais do passo 4,
+- **O protocolo da borda existe uma vez só:** relançar as falhas fatais do passo 4 (e o cancelamento,
+  quando a linguagem tem cancelamento cooperativo),
   registrar no log de exceções e converter. Só o tratador de borda captura a exceção genérica; fora
   dele, capture o subtipo específico da biblioteca ou use um wrapper dele. O acesso a dados não tem
   tratamento próprio.
@@ -101,7 +102,7 @@ Quando não há recuperação significativa, não trate.
 **Nunca capture o que sinaliza estado irrecuperável do processo ou do ambiente:**
 
 - **Falha do runtime** (memória esgotada, estouro de pilha) não é a exceção comum: nenhuma captura
-  genérica, inclusive a que embrulha o cancelamento, deve alcançá-la.
+  genérica deve alcançá-la, inclusive a do wrapper de borda.
 - **Permissão negada pelo sistema operacional:** a permissão é verificada antes da chamada (passo 1), e
   se ainda assim falha, o bug está no fluxo de verificação.
 - **Falha de criptografia** (autenticação do dado inválida ao decifrar): dado adulterado ou chave

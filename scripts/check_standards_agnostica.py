@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Reprova, na base compartilhada `plugins/fst/skills/standards/*.md` (menos SKILL.md),
-bloco de código e termo específico de linguagem (Kotlin/Android).
+bloco de código e termo de Kotlin/Android.
+
+O check cobre só os termos de Kotlin: a validade da base para Dart depende de revisão.
 
 Uso: python3 scripts/check_standards_agnostica.py [pasta]
 """
@@ -39,8 +41,8 @@ def verificar_texto(texto, nome):
         for termo, rx in REGEX_TERMOS:
             if rx.search(linha):
                 violacoes.append(
-                    f"{nome}:{n}: termo `{termo}` específico de linguagem. "
-                    "Troque por termo agnóstico (Kotlin e Dart); o termo específico vai no projeto consumidor."
+                    f"{nome}:{n}: termo `{termo}` específico de Kotlin/Android. "
+                    "Troque por termo agnóstico; o termo específico vai no projeto consumidor."
                 )
     return violacoes
 

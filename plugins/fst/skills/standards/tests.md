@@ -17,8 +17,8 @@ que nomeiam.
 
 ### Organização
 
-- A classe de teste deve ser uma por arquivo, com o nome do arquivo de produção mais o sufixo de teste,
-  no mesmo pacote dele.
+- Cada arquivo de produção deve ter no máximo um arquivo de teste, com o nome dele mais o sufixo de
+  teste da linguagem, espelhando o caminho.
 - Cada teste deve rodar numa instância nova: mocks e SUT nascem a cada caso, sem estado compartilhado.
 - As declarações devem seguir esta ordem: dependências mockadas, SUT, constantes, preparação e
   encerramento, testes agrupados por método público e, por último, auxiliares privados. Quem abre o
@@ -112,7 +112,7 @@ Valida a orquestração de estado da tela (estados emitidos, eventos, chamadas �
 mapeamento do domínio para o modelo de UI, sem renderizar interface.
 
 - O **estado** deve ser verificado por leitura pontual ou pela sequência de emissões; o **evento**
-  de uso único, pelo coletor do próprio teste. Coletor lançado fora do controle do teste não deve
+  de uso único, pelo ouvinte do próprio teste. Ouvinte iniciado fora do controle do teste não deve
   existir.
 - O teste deve verificar a delegação às dependências, os argumentos com regra de negócio e, quando a
   dependência falha, o estado de erro correspondente.
