@@ -42,8 +42,8 @@ comentário de interface, porque o chamador não lê o corpo.
 - **O quê que cabe num nome:** o bloco vira função ou valor nomeado (Nome antes de comentário). O
   comentário de o quê fica para o propósito que nenhum nome curto carrega.
 - **Armadilha externa × contorno próprio:** o porquê documenta a armadilha **externa**, que o código
-  não controla (biblioteca, plataforma, API de terceiro), como um SDK que não sinaliza falta de
-  conexão com erro próprio. O contorno de um problema **próprio**, como um ciclo de dependência ou
+  não controla (biblioteca, plataforma, API de terceiro), como um SDK que não sinaliza um estado principal
+  ou efeito colateral. O contorno de um problema **próprio**, como um ciclo de dependência ou
   uma checagem fora do lugar que a ferramenta de análise não reconhece, deve ser corrigido na causa:
   o comentário não é licença para mantê-lo.
 
