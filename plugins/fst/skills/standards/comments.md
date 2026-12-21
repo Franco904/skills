@@ -39,6 +39,14 @@ alto que o código) ou **por quê** (garantia preservada, alternativa descartada
 biblioteca ou da plataforma). O contrato (significado de nulo, degradação, efeito colateral) vai para o
 comentário de interface, porque o chamador não lê o corpo.
 
+- **O quê que cabe num nome:** o bloco vira função ou valor nomeado (Nome antes de comentário). O
+  comentário de o quê fica para o propósito que nenhum nome curto carrega.
+- **Armadilha externa × contorno próprio:** o porquê documenta a armadilha **externa**, que o código
+  não controla (biblioteca, plataforma, API de terceiro), como um SDK que não sinaliza falta de
+  conexão com erro próprio. O contorno de um problema **próprio**, como um ciclo de dependência ou
+  uma checagem fora do lugar que a ferramenta de análise não reconhece, deve ser corrigido na causa:
+  o comentário não é licença para mantê-lo.
+
 ## Teste da exclusão
 
 - **Exclua o comentário.** Se o chamador não perde nenhuma informação que já não estivesse na
@@ -46,6 +54,8 @@ comentário de interface, porque o chamador não lê o corpo.
 - **Exclua o corpo.** Se, vendo só a assinatura e o comentário de interface, o chamador ainda
   precisaria abrir a implementação para usar o método corretamente, falta um gatilho no comentário.
   Isso é um desconhecido desconhecido.
+- **Exclua o contorno.** Se o código pode ser reestruturado para o comentário de porquê deixar de ser
+  necessário, o contorno era próprio: reestruture e remova o comentário.
 
 Se o comentário de interface precisa descrever a implementação para ser entendido, o módulo está raso
 (diretriz `interface-design`).
@@ -85,6 +95,8 @@ o problema está na interface: volte à diretriz `interface-design`.
 | Contrato em comentário de implementação                            | `[should fix]`                            |
 | Detalhe de implementação em comentário de interface                | `[should fix]`                            |
 | Nome explicado por comentário                                      | `[should fix]`                            |
+| Comentário que justifica um contorno próprio                       | `[should fix]`                            |
+| Rótulo de seção (o quê que cabe num nome)                          | `[should fix]`                            |
 | TODO no diff                                                       | `[should fix]`                            |
 | Código comentado                                                   | `[should fix]`                            |
 | Explicação só no commit ou na PR                                   | `[should fix]`                            |
